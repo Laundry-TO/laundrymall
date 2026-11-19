@@ -57,7 +57,10 @@ export const getCachedFrontendProducts = unstable_cache(
       const regions = await getCachedRegions();
       const indiaRegion = regions.find((r) => r.currency_code === "inr") || regions[0];
 
-      if (!indiaRegion) return [];
+      if (!indiaRegion) {
+        console.warn("India region not found, falling back to catalog seed");
+        return PRODUCTS;
+      }
 
       const { products } = await medusaClient.store.product.list({ 
         limit: 200,
