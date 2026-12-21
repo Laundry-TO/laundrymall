@@ -1,21 +1,46 @@
 import type { Metadata } from "next";
 import { getCachedCollections, getCachedFrontendProducts } from "@/lib/medusa-cache";
+import { getCategorySeo, getPageSeo } from "@/sanity/lib/queries";
 import ProductCard from "@/components/ProductCard";
 import Link from "next/link";
 import { ArrowDownUp, Filter } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Commercial Laundry Products & Equipment Catalog",
-  description: "Browse India's largest B2B collection of commercial laundry machinery, dry cleaning chemicals, packaging supplies, and industrial accessories at wholesale prices.",
-  alternates: {
-    canonical: "/products",
-  },
-  openGraph: {
-    title: "Commercial Laundry & Dry Cleaning Supplies Catalog | LaundryMall",
-    description: "Browse India's largest B2B collection of commercial laundry machinery, dry cleaning chemicals, and packaging supplies.",
-    url: "https://laundrymall.in/products",
-  },
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string; search?: string }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const category = params.category;
+
+  const [catSeo, pageSeo] = await Promise.all([
+    category ? getCategorySeo(category) : Promise.resolve(null),
+    getPageSeo("products"),
+  ]);
+
+  const title =
+    catSeo?.metaTitle ||
+    (category ? `${category} | Commercial Laundry Catalog` : pageSeo?.metaTitle) ||
+    "Commercial Laundry Products & Equipment Catalog";
+
+  const description =
+    catSeo?.metaDescription ||
+    pageSeo?.metaDescription ||
+    "Browse India's largest B2B collection of commercial laundry machinery, dry cleaning chemicals, packaging supplies, and industrial accessories at wholesale prices.";
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: "/products",
+    },
+    openGraph: {
+      title: `${title} | LaundryMall`,
+      description,
+      url: "https://laundrymall.in/products",
+    },
+  };
+}
 
 export default async function ProductsPage({
   searchParams,
@@ -26,9 +51,14 @@ export default async function ProductsPage({
   const selectedCategory = params.category;
   const searchQuery = params.search;
   
-  // Fetch live products from Data Access Layer
-  const frontendProducts = await getCachedFrontendProducts();
-  const collections = await getCachedCollections();
+  // Fetch live products and optional SEO copy
+  const [frontendProducts, , catSeo, pageSeo] = await Promise.all([
+    getCachedFrontendProducts(),
+    getCachedCollections(),
+    selectedCategory ? getCategorySeo(selectedCategory) : Promise.resolve(null),
+    getPageSeo("products"),
+  ]);
+  const activeSeoCopy = catSeo?.seoDescription || (!selectedCategory ? pageSeo?.seoCopy : undefined);
   
   let filteredProducts = frontendProducts;
   
@@ -159,6 +189,12 @@ export default async function ProductsPage({
               <Link href="/products" className="inline-block bg-blue-600 text-white font-bold px-6 py-2.5 rounded-lg shadow-sm">
                 View All Products
               </Link>
+            </div>
+          )}
+
+          {activeSeoCopy && (
+            <div className="mt-6 bg-white border border-gray-200/80 md:rounded-lg p-5 text-xs sm:text-sm text-gray-600 leading-relaxed">
+              <p>{activeSeoCopy}</p>
             </div>
           )}
         </div>

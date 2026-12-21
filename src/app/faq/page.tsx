@@ -1,13 +1,21 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { HelpCircle, ArrowLeft } from "lucide-react";
+import { getPageSeo } from "@/sanity/lib/queries";
 
-export const metadata = {
-  title: "Frequently Asked Questions (FAQ) | LaundryMall",
-  description: "Frequently Asked Questions regarding orders, shipping, GST invoices, and machinery on LaundryMall.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("faq");
+  return {
+    title: seo?.metaTitle || "Frequently Asked Questions (FAQ) | LaundryMall",
+    description:
+      seo?.metaDescription ||
+      "Frequently Asked Questions regarding orders, shipping, GST invoices, and machinery on LaundryMall.",
+  };
+}
 
-export default function FAQPage() {
+export default async function FAQPage() {
+  const seo = await getPageSeo("faq");
   const faqs = [
     {
       q: "Do you provide GST tax invoices for business input credit?",
@@ -75,6 +83,10 @@ export default function FAQPage() {
             Contact Customer Support
           </Link>
         </div>
+
+        {seo?.seoCopy && (
+          <p className="mt-8 text-sm text-gray-600 leading-relaxed">{seo.seoCopy}</p>
+        )}
       </div>
     </div>
   );

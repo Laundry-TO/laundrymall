@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Search, ChevronRight, Flame, Sparkles, Truck, FileText, ShieldCheck, BadgePercent } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import { getCachedFrontendProducts } from "@/lib/medusa-cache";
+import { getPageSeo } from "@/sanity/lib/queries";
 import { Marquee } from "@/components/ui/Marquee";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import FeaturedHeroSlider from "@/components/FeaturedHeroSlider";
@@ -15,8 +17,21 @@ const WHY_US = [
   { icon: "🛡️", title: "Easy Returns", sub: "7-day hassle-free policy" },
 ];
 
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("home");
+  if (!seo) return {};
+  return {
+    ...(seo.metaTitle ? { title: seo.metaTitle } : {}),
+    ...(seo.metaDescription ? { description: seo.metaDescription } : {}),
+    ...(seo.ogImageUrl ? { openGraph: { images: [{ url: seo.ogImageUrl }] } } : {}),
+  };
+}
+
 export default async function Home() {
-  const products = await getCachedFrontendProducts();
+  const [products, homeSeo] = await Promise.all([
+    getCachedFrontendProducts(),
+    getPageSeo("home"),
+  ]);
   const bestSellers = products.slice(0, 9);
   const newArrivals = products.slice(6, 15);
 
@@ -160,6 +175,19 @@ export default async function Home() {
             ))}
           </div>
         </section>
+
+        {homeSeo?.seoCopy && (
+          <section className="mt-4 mb-4 px-4 md:px-0">
+            <div className="bg-white rounded-2xl border border-gray-200/80 p-5 md:p-6 text-xs md:text-sm text-gray-600 leading-relaxed">
+              {homeSeo.h1Heading && (
+                <h1 className="text-base md:text-lg font-bold text-gray-900 mb-2">
+                  {homeSeo.h1Heading}
+                </h1>
+              )}
+              <p>{homeSeo.seoCopy}</p>
+            </div>
+          </section>
+        )}
 
       </div>
     </div>

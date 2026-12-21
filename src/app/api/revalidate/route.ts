@@ -1,9 +1,9 @@
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(request: NextRequest) {
   try {
-    // 1. Verify this request actually came from Medusa (Basic Auth or Secret Header)
+    // 1. Verify this request actually came from Medusa or Sanity
     const secret = request.headers.get('x-medusa-signature') || request.headers.get('x-revalidate-secret');
     const expectedSecret = process.env.MEDUSA_WEBHOOK_SECRET || process.env.REVALIDATE_SECRET;
     
@@ -13,10 +13,17 @@ export async function POST(request: NextRequest) {
 
     const payload = await request.json().catch(() => ({}));
     
-    // 2. Revalidate the entire product catalog and homepage instantly
+    // 2. Revalidate catalog, SEO metadata, and blog routes
+    revalidateTag('sanity', 'max');
     revalidatePath('/');
     revalidatePath('/products');
     revalidatePath('/products/[id]', 'page');
+    revalidatePath('/blog');
+    revalidatePath('/blog/[slug]', 'page');
+    revalidatePath('/about');
+    revalidatePath('/contact');
+    revalidatePath('/faq');
+    revalidatePath('/sitemap.xml');
 
     console.log(`✅ Cache invalidated successfully. Triggered by Medusa Event: ${payload.type || 'Manual'}`);
 

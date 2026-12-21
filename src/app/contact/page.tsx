@@ -1,13 +1,21 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, Phone, MapPin, Clock, ArrowLeft, MessageSquare } from "lucide-react";
+import { getPageSeo } from "@/sanity/lib/queries";
 
-export const metadata = {
-  title: "Contact Us | LaundryMall",
-  description: "Get in touch with LaundryMall customer support and commercial sales team.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("contact");
+  return {
+    title: seo?.metaTitle || "Contact Us | LaundryMall",
+    description:
+      seo?.metaDescription ||
+      "Get in touch with LaundryMall customer support and commercial sales team.",
+  };
+}
 
-export default function ContactUsPage() {
+export default async function ContactUsPage() {
+  const seo = await getPageSeo("contact");
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-12">
@@ -23,7 +31,9 @@ export default function ContactUsPage() {
               <MessageSquare className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Contact Us</h1>
+              <h1 className="text-3xl font-bold text-gray-900 tracking-tight">
+                {seo?.h1Heading || "Contact Us"}
+              </h1>
               <p className="text-sm text-gray-500 mt-1">We are here to assist with your commercial equipment and supply inquiries.</p>
             </div>
           </div>
@@ -106,6 +116,9 @@ export default function ContactUsPage() {
             </div>
           </div>
         </div>
+        {seo?.seoCopy && (
+          <p className="mt-8 text-sm text-gray-600 leading-relaxed">{seo.seoCopy}</p>
+        )}
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCachedFrontendProducts } from "@/lib/medusa-cache";
+import { getAllPosts } from "@/sanity/lib/queries";
 
 export const revalidate = 86400; // Cache dynamic sitemap for 24 hours
 
@@ -19,6 +20,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/about`,
@@ -65,7 +72,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   try {
-    const products = await getCachedFrontendProducts();
+    const [products, posts] = await Promise.all([
+      getCachedFrontendProducts(),
+      getAllPosts(),
+    ]);
+
     const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
       url: `${baseUrl}/products/${product.id}`,
       lastModified: new Date(),
@@ -73,7 +84,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }));
 
-    return [...staticRoutes, ...productRoutes];
+    const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: post.publishedAt ? new Date(post.publishedAt) : new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }));
+
+    return [...staticRoutes, ...productRoutes, ...blogRoutes];
   } catch (error) {
     console.error("Error generating sitemap dynamic routes:", error);
     return staticRoutes;

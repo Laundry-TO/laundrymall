@@ -1,13 +1,21 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Building2, ArrowLeft, Award, ShieldCheck, Zap } from "lucide-react";
+import { getPageSeo } from "@/sanity/lib/queries";
 
-export const metadata = {
-  title: "About Us | LaundryMall",
-  description: "About LaundryMall - India's premier B2B marketplace for dry cleaning machinery and laundry supplies.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("about");
+  return {
+    title: seo?.metaTitle || "About Us | LaundryMall",
+    description:
+      seo?.metaDescription ||
+      "About LaundryMall - India's premier B2B marketplace for dry cleaning machinery and laundry supplies.",
+  };
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const seo = await getPageSeo("about");
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-12">
@@ -23,7 +31,9 @@ export default function AboutPage() {
               <Building2 className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 tracking-tight">About LaundryMall</h1>
+              <h1 className="text-3xl font-bold text-gray-900 tracking-tight">
+                {seo?.h1Heading || "About LaundryMall"}
+              </h1>
               <p className="text-sm text-gray-500 mt-1">Empowering India&apos;s Dry Cleaning &amp; Laundry Industry</p>
             </div>
           </div>
@@ -58,6 +68,7 @@ export default function AboutPage() {
           <p>
             Headquartered in Gujarat with regional distribution hubs, our mission is to drive digital transformation and supply chain transparency for over 100,000 laundry enterprises nationwide.
           </p>
+          {seo?.seoCopy && <p>{seo.seoCopy}</p>}
         </div>
       </div>
     </div>
