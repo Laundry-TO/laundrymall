@@ -259,6 +259,7 @@ export default function Navbar() {
                   </span>
                 </Link>
               </li>
+              <li><Link href="/blog" className="hover:text-blue-600 transition">Blog</Link></li>
             </ul>
           </div>
         </div>
