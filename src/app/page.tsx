@@ -3,10 +3,10 @@ import Link from "next/link";
 import { Search, ChevronRight, Flame, Sparkles, Truck, FileText, ShieldCheck, BadgePercent } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import { getCachedFrontendProducts } from "@/lib/medusa-cache";
-import { getPageSeo } from "@/sanity/lib/queries";
+import { getHeroBanners, getPageSeo } from "@/sanity/lib/queries";
 import { Marquee } from "@/components/ui/Marquee";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import FeaturedHeroSlider from "@/components/FeaturedHeroSlider";
+import FeaturedHeroSlider, { DEFAULT_HERO_BANNERS } from "@/components/FeaturedHeroSlider";
 import CategoryFlow from "@/components/CategoryFlow";
 import SearchAutocomplete from "@/components/SearchAutocomplete";
 
@@ -28,10 +28,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [products, homeSeo] = await Promise.all([
+  const [products, homeSeo, sanityBanners] = await Promise.all([
     getCachedFrontendProducts(),
     getPageSeo("home"),
+    getHeroBanners(),
   ]);
+  const heroBanners = sanityBanners.length > 0 ? sanityBanners : DEFAULT_HERO_BANNERS;
   const bestSellers = products.slice(0, 9);
   const newArrivals = products.slice(6, 15);
 
@@ -51,7 +53,7 @@ export default async function Home() {
         </div>
 
         {/* Featured Hero Slider */}
-        <FeaturedHeroSlider />
+        <FeaturedHeroSlider banners={heroBanners} />
 
         {/* Trust Marquee — 100% full width, no curves, no side whitespace */}
         <div className="w-full bg-white border-y border-gray-100 overflow-hidden">

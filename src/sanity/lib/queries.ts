@@ -2,6 +2,23 @@ import { unstable_cache } from "next/cache";
 import type { PortableTextBlock } from "@portabletext/react";
 import { sanityClient, urlForImage } from "./client";
 
+export interface SanitySeoSettings {
+  ga4MeasurementId?: string;
+  gscVerificationCode?: string;
+  defaultMetaTitle?: string;
+  defaultMetaDescription?: string;
+}
+
+export interface SanityHeroBanner {
+  title: string;
+  subtitle: string;
+  tag: string;
+  color: string;
+  emoji: string;
+  href: string;
+  isQuoteModal?: boolean;
+}
+
 export interface SanityPageSeo {
   pageKey: string;
   metaTitle?: string;
@@ -36,6 +53,42 @@ export interface SanityPostDetail extends SanityPostSummary {
 }
 
 const SANITY_REVALIDATE_SECONDS = 86400; // 24h fallback; Sanity webhook purges immediately on Publish
+
+export const getSeoSettings = unstable_cache(
+  async (): Promise<SanitySeoSettings | null> => {
+    try {
+      const result = await sanityClient.fetch<SanitySeoSettings | null>(
+        `*[_type == "seoSettings"][0]{
+          ga4MeasurementId, gscVerificationCode, defaultMetaTitle, defaultMetaDescription
+        }`
+      );
+      return result || null;
+    } catch (error) {
+      console.error("Sanity getSeoSettings error:", error);
+      return null;
+    }
+  },
+  ["sanity-seo-settings"],
+  { revalidate: SANITY_REVALIDATE_SECONDS, tags: ["sanity", "seoSettings"] }
+);
+
+export const getHeroBanners = unstable_cache(
+  async (): Promise<SanityHeroBanner[]> => {
+    try {
+      const banners = await sanityClient.fetch<SanityHeroBanner[]>(
+        `*[_type == "heroBanner"] | order(order asc){
+          title, subtitle, tag, color, emoji, href, isQuoteModal
+        }`
+      );
+      return banners || [];
+    } catch (error) {
+      console.error("Sanity getHeroBanners error:", error);
+      return [];
+    }
+  },
+  ["sanity-hero-banners"],
+  { revalidate: SANITY_REVALIDATE_SECONDS, tags: ["sanity", "heroBanner"] }
+);
 
 export const getPageSeo = unstable_cache(
   async (pageKey: string): Promise<SanityPageSeo | null> => {
