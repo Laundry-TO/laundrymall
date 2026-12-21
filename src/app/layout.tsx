@@ -4,12 +4,7 @@ import { Geist, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import CartDrawer from "@/components/CartDrawer";
-import MobileBottomNav from "@/components/MobileBottomNav";
-import QueryProvider from "@/providers/QueryProvider";
-import SmoothScrollProvider from "@/providers/SmoothScrollProvider";
+import StorefrontShell from "@/components/StorefrontShell";
 import { getSeoSettings } from "@/sanity/lib/queries";
 
 const geist = Geist({
@@ -100,17 +95,9 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${geist.variable} ${plusJakarta.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#FAFAFA] text-gray-900 font-sans antialiased selection:bg-blue-500 selection:text-white">
-        <SmoothScrollProvider>
-          <QueryProvider>
-            <Navbar />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-            <CartDrawer />
-            <MobileBottomNav />
-            <Analytics />
-            <SpeedInsights />
-          </QueryProvider>
-        </SmoothScrollProvider>
+        <StorefrontShell>{children}</StorefrontShell>
+        <Analytics />
+        <SpeedInsights />
         <Script src={scriptSrc} strategy="afterInteractive" />
         <Script id="google-tag-init" strategy="afterInteractive">
           {`
