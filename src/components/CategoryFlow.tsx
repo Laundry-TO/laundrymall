@@ -75,34 +75,34 @@ const CATEGORIES = [
 
 export default function CategoryFlow() {
   return (
-    <section className="bg-white pt-3 pb-2 border-b border-gray-100">
-      <div className="px-3">
+    <section className="bg-white pt-3 pb-2 border-b border-gray-100 md:mt-6 md:rounded-2xl md:border md:shadow-sm md:py-5">
+      <div className="px-3 md:px-6">
         {/* Header */}
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center justify-between mb-3 md:mb-4">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-blue-600" />
-            <h2 className="text-sm font-black text-gray-900 uppercase tracking-wider">
+            <h2 className="text-sm md:text-base font-black text-gray-900 uppercase tracking-wider">
               Explore Categories
             </h2>
           </div>
           <Link
             href="/products"
-            className="text-xs font-bold text-blue-600 hover:text-blue-700 transition"
+            className="text-xs md:text-sm font-bold text-blue-600 hover:text-blue-700 transition"
           >
             All Products →
           </Link>
         </div>
 
-        {/* Static scrollable row */}
+        {/* Static scrollable row on mobile, full-width 7-col grid on desktop */}
         <div
-          className="flex gap-4 overflow-x-auto hide-scrollbar pt-1 pb-2"
+          className="flex gap-4 overflow-x-auto hide-scrollbar pt-1 pb-2 md:grid md:grid-cols-7 md:gap-4 md:overflow-visible md:pb-0"
           style={{ WebkitOverflowScrolling: "touch" }}
         >
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.name}
               href={cat.href}
-              className="flex-shrink-0 flex flex-col items-center w-[72px] sm:w-20 md:w-24 group"
+              className="flex-shrink-0 flex flex-col items-center w-[72px] sm:w-20 md:w-full group"
             >
               <div className="relative mt-1">
                 <div

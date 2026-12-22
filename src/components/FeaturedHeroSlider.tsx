@@ -187,13 +187,13 @@ export default function FeaturedHeroSlider({
       >
         <div
           ref={scrollRef}
-          className="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar select-none sm:px-4 sm:gap-3 md:gap-4"
+          className="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar select-none sm:px-4 md:px-0 sm:gap-3 md:gap-5"
           style={{ WebkitOverflowScrolling: "touch" }}
         >
             {banners.map((b, i) => (
               <div
                 key={i}
-                className="flex-shrink-0 snap-start rounded-none sm:rounded-2xl w-full sm:w-[380px] md:w-[460px] text-white p-5 sm:p-6 flex items-center justify-between shadow-md relative overflow-hidden min-h-[160px] sm:min-h-0"
+                className="flex-shrink-0 snap-start rounded-none sm:rounded-2xl w-full sm:w-[380px] md:w-[calc(33.333%-14px)] text-white p-5 sm:p-6 md:p-7 flex items-center justify-between shadow-md relative overflow-hidden min-h-[160px] sm:min-h-0 md:min-h-[190px]"
               >
                 {/* Gradient background */}
                 <div className={`absolute inset-0 bg-gradient-to-br ${b.color}`} />
@@ -249,7 +249,7 @@ export default function FeaturedHeroSlider({
           type="button"
           onClick={scrollPrev}
           aria-label="Previous Slide"
-          className="hidden md:flex absolute left-2 top-1/2 -translate-y-5 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md shadow-md items-center justify-center text-gray-800 hover:bg-white hover:scale-110 transition-all z-20 cursor-pointer"
+          className="hidden md:flex absolute -left-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 border border-gray-200/80 backdrop-blur-md shadow-md items-center justify-center text-gray-800 hover:bg-white hover:scale-110 transition-all z-20 cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -259,7 +259,7 @@ export default function FeaturedHeroSlider({
           type="button"
           onClick={scrollNext}
           aria-label="Next Slide"
-          className="hidden md:flex absolute right-2 top-1/2 -translate-y-5 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md shadow-md items-center justify-center text-gray-800 hover:bg-white hover:scale-110 transition-all z-20 cursor-pointer"
+          className="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 border border-gray-200/80 backdrop-blur-md shadow-md items-center justify-center text-gray-800 hover:bg-white hover:scale-110 transition-all z-20 cursor-pointer"
         >
           <ChevronRight className="w-5 h-5" />
         </button>

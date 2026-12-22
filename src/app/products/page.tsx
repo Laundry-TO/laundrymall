@@ -112,17 +112,21 @@ export default async function ProductsPage({
   ];
 
   return (
-    <div className="bg-gray-100 min-h-screen pb-20 md:pb-8">
+    <div className="bg-gray-100 min-h-screen pb-20 md:pb-12">
       
       {/* Header Area */}
-      <div className="bg-white px-4 pt-4 pb-3 sticky top-[60px] md:top-20 z-30 border-b border-gray-200 shadow-sm">
-        <h1 className="text-lg font-black text-gray-900 capitalize tracking-tight">
-          {searchQuery ? `Search: "${searchQuery}"` : (selectedCategory ? selectedCategory : "All Products")}
-        </h1>
-        <p className="text-xs text-gray-500 mt-0.5">{filteredProducts.length} items found</p>
+      <div className="bg-white px-4 pt-4 pb-3 sticky top-[60px] md:static z-30 border-b border-gray-200 shadow-sm md:shadow-none">
+        <div className="md:max-w-7xl md:mx-auto md:px-2 lg:px-4 md:flex md:items-center md:justify-between md:py-2">
+          <div>
+            <h1 className="text-lg md:text-2xl font-black text-gray-900 capitalize tracking-tight">
+              {searchQuery ? `Search: "${searchQuery}"` : (selectedCategory ? selectedCategory : "All Products")}
+            </h1>
+            <p className="text-xs md:text-sm text-gray-500 mt-0.5">{filteredProducts.length} items found</p>
+          </div>
+        </div>
         
-        {/* Meesho-style Sort & Filter Bar */}
-        <div className="flex items-center mt-3 pt-3 border-t border-gray-100 divide-x divide-gray-200 text-sm font-bold text-gray-700">
+        {/* Meesho-style Sort & Filter Bar (mobile only — desktop uses left sidebar) */}
+        <div className="flex md:hidden items-center mt-3 pt-3 border-t border-gray-100 divide-x divide-gray-200 text-sm font-bold text-gray-700">
           <button className="flex-1 flex items-center justify-center gap-1.5 hover:text-blue-600">
             <ArrowDownUp className="w-3.5 h-3.5" /> Sort
           </button>

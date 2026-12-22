@@ -34,12 +34,12 @@ export default async function Home() {
     getHeroBanners(),
   ]);
   const heroBanners = sanityBanners.length > 0 ? sanityBanners : DEFAULT_HERO_BANNERS;
-  const bestSellers = products.slice(0, 9);
-  const newArrivals = products.slice(6, 15);
+  const bestSellers = products.slice(0, 12);
+  const newArrivals = products.slice(6, 18);
 
   return (
-    <div className="flex flex-col bg-[#F4F6FA] pb-16 md:pb-4">
-      <div className="max-w-7xl mx-auto w-full">
+    <div className="flex flex-col bg-[#F4F6FA] pb-16 md:pb-10">
+      <div className="max-w-7xl mx-auto w-full md:px-6 lg:px-8">
 
         {/* Mobile Search Bar — compact & effective */}
         <div className="md:hidden px-3 py-1.5 bg-white border-b border-gray-100">
@@ -55,8 +55,8 @@ export default async function Home() {
         {/* Featured Hero Slider */}
         <FeaturedHeroSlider banners={heroBanners} />
 
-        {/* Trust Marquee — 100% full width, no curves, no side whitespace */}
-        <div className="w-full bg-white border-y border-gray-100 overflow-hidden">
+        {/* Trust Marquee — 100% full width on mobile, card-aligned on desktop */}
+        <div className="w-full bg-white border-y border-gray-100 overflow-hidden md:mt-5 md:rounded-xl md:border">
           <Marquee pauseOnHover className="[--duration:26s] py-2 text-xs font-semibold text-gray-700">
             <span className="flex items-center gap-2 mx-5 text-gray-700"><Truck className="w-3.5 h-3.5 text-blue-600" /> Pan-India Commercial Freight</span>
             <span className="text-gray-300">•</span>
@@ -97,11 +97,14 @@ export default async function Home() {
             </Link>
           </div>
 
-          {/* 3-col on mobile, 4 on md, 6 on lg */}
+          {/* 3-col on mobile (9 items), 4 on md, 6 on lg (12 items = 2 full rows) */}
           <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 divide-x divide-y divide-gray-100">
             {bestSellers.length > 0 ? (
-              bestSellers.map((product) => (
-                <div key={product.id} className="hover:bg-gray-50/80 transition-colors">
+              bestSellers.map((product, idx) => (
+                <div
+                  key={product.id}
+                  className={`hover:bg-gray-50/80 transition-colors ${idx >= 9 ? "hidden md:block" : ""}`}
+                >
                   <ProductCard product={product} compact />
                 </div>
               ))
@@ -141,8 +144,11 @@ export default async function Home() {
 
           <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 divide-x divide-y divide-gray-100">
             {newArrivals.length > 0 ? (
-              newArrivals.map((product) => (
-                <div key={product.id} className="hover:bg-gray-50/80 transition-colors">
+              newArrivals.map((product, idx) => (
+                <div
+                  key={product.id}
+                  className={`hover:bg-gray-50/80 transition-colors ${idx >= 9 ? "hidden md:block" : ""}`}
+                >
                   <ProductCard product={product} compact />
                 </div>
               ))

@@ -37,22 +37,22 @@ export default function ProductCard({ product, compact }: { product: Product; co
           {/* Quick add button on hover */}
           <button
             onClick={handleAddToCart}
-            className="absolute bottom-1.5 right-1.5 bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-all duration-200 scale-75 group-hover:scale-100"
+            className="absolute bottom-1.5 right-1.5 md:bottom-2.5 md:right-2.5 bg-blue-600 text-white w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-all duration-200 scale-75 group-hover:scale-100 cursor-pointer"
             aria-label="Add to cart"
           >
-            <ShoppingCart className="w-3 h-3" />
+            <ShoppingCart className="w-3 h-3 md:w-4 md:h-4" />
           </button>
         </div>
 
         {/* Text area */}
-        <div className="px-2 pb-2.5 pt-1.5">
-          <h3 className="text-[11px] sm:text-xs font-bold text-gray-900 line-clamp-2 leading-snug group-hover:text-blue-600 transition-colors">
+        <div className="px-2 pb-2.5 pt-1.5 md:px-3.5 md:pb-3.5 md:pt-2.5 flex-1 flex flex-col">
+          <h3 className="text-[11px] sm:text-xs md:text-[13px] font-bold text-gray-900 line-clamp-2 leading-snug group-hover:text-blue-600 transition-colors">
             {product.name}
           </h3>
-          <div className="mt-1 flex items-baseline gap-1">
-            <span className="text-xs font-black text-gray-900">₹{product.price.toFixed(0)}</span>
+          <div className="mt-1 md:mt-auto md:pt-2 flex items-baseline gap-1">
+            <span className="text-xs md:text-sm font-black text-gray-900">₹{product.price.toFixed(0)}</span>
             {product.originalPrice && (
-              <span className="text-[9px] text-gray-400 line-through">₹{product.originalPrice.toFixed(0)}</span>
+              <span className="text-[9px] md:text-[11px] text-gray-400 line-through">₹{product.originalPrice.toFixed(0)}</span>
             )}
           </div>
         </div>
