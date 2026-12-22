@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search, ChevronRight, Flame, Sparkles, Truck, FileText, ShieldCheck, BadgePercent } from "lucide-react";
+import { Search, ChevronRight, Flame, Sparkles, Truck, FileText, ShieldCheck, BadgePercent, RotateCcw } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import { getCachedFrontendProducts } from "@/lib/medusa-cache";
 import { getHeroBanners, getPageSeo } from "@/sanity/lib/queries";
@@ -11,10 +11,30 @@ import CategoryFlow from "@/components/CategoryFlow";
 import SearchAutocomplete from "@/components/SearchAutocomplete";
 
 const WHY_US = [
-  { icon: "🚚", title: "Pan India Delivery", sub: "Fast shipping to all outlets" },
-  { icon: "✅", title: "ISO Certified", sub: "Guaranteed quality products" },
-  { icon: "💰", title: "Wholesale Pricing", sub: "Best rates for bulk orders" },
-  { icon: "🛡️", title: "Easy Returns", sub: "7-day hassle-free policy" },
+  {
+    Icon: Truck,
+    badgeClass: "bg-blue-50 text-blue-600 border-blue-100",
+    title: "Pan India Delivery",
+    sub: "Fast shipping to all outlets",
+  },
+  {
+    Icon: ShieldCheck,
+    badgeClass: "bg-emerald-50 text-emerald-600 border-emerald-100",
+    title: "ISO Certified",
+    sub: "Guaranteed quality products",
+  },
+  {
+    Icon: BadgePercent,
+    badgeClass: "bg-amber-50 text-amber-600 border-amber-100",
+    title: "Wholesale Pricing",
+    sub: "Best rates for bulk orders",
+  },
+  {
+    Icon: RotateCcw,
+    badgeClass: "bg-violet-50 text-violet-600 border-violet-100",
+    title: "Easy Returns",
+    sub: "7-day hassle-free policy",
+  },
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -169,15 +189,17 @@ export default async function Home() {
             </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-            {WHY_US.map((item) => (
+            {WHY_US.map(({ Icon, badgeClass, title, sub }) => (
               <SpotlightCard
-                key={item.title}
+                key={title}
                 className="p-4 md:p-6 flex md:flex-col md:items-center md:text-center gap-3 md:gap-4 border border-gray-200/80 bg-white rounded-2xl shadow-sm"
               >
-                <span className="text-2xl md:text-4xl">{item.icon}</span>
+                <div className={`w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl border flex items-center justify-center flex-shrink-0 ${badgeClass}`}>
+                  <Icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={2} />
+                </div>
                 <div>
-                  <p className="text-sm md:text-base font-bold text-gray-900 tracking-tight">{item.title}</p>
-                  <p className="text-xs md:text-sm text-gray-500 mt-0.5 md:mt-1 leading-relaxed">{item.sub}</p>
+                  <p className="text-sm md:text-base font-bold text-gray-900 tracking-tight">{title}</p>
+                  <p className="text-xs md:text-sm text-gray-500 mt-0.5 md:mt-1 leading-relaxed">{sub}</p>
                 </div>
               </SpotlightCard>
             ))}
