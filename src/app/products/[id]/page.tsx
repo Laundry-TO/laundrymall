@@ -193,12 +193,15 @@ export default async function ProductDetailPage({
               </div>
             </div>
 
-            {/* Select Size Section */}
-            <div className="bg-white mt-0 p-4 md:mt-0 md:px-0 md:py-6 border-b border-gray-100 hidden md:block">
-              <h2 className="text-gray-900 font-bold text-sm md:text-base mb-4">Select Size</h2>
-              <button className="inline-block border-2 border-blue-600 text-blue-700 font-bold text-sm px-5 py-2.5 rounded-full bg-blue-50/50 hover:bg-blue-100 transition shadow-sm">
-                Free Size
-              </button>
+            {/* Select Size & Quantity Section (Desktop) */}
+            <div className="bg-white mt-0 p-4 md:mt-0 md:px-0 md:py-6 border-b border-gray-100 hidden md:block space-y-6">
+              <div>
+                <h2 className="text-gray-900 font-bold text-sm md:text-base mb-4">Select Size</h2>
+                <button className="inline-block border-2 border-blue-600 text-blue-700 font-bold text-sm px-5 py-2.5 rounded-full bg-blue-50/50 hover:bg-blue-100 transition shadow-sm">
+                  Free Size
+                </button>
+              </div>
+              <ProductBottomBar product={product} variant="desktop" />
             </div>
             {/* Mobile Only version */}
             <div className="bg-white mt-0 border-b border-gray-100 p-4 md:hidden">
@@ -256,11 +259,6 @@ export default async function ProductDetailPage({
                 {product.description}
               </div>
               <button className="mt-3 md:mt-4 text-blue-600 font-medium text-xs md:text-sm underline hover:text-blue-800 transition">More Information</button>
-            </div>
-            
-            {/* Desktop Add to Cart Bar (Replaces Mobile Bottom Bar) */}
-            <div className="hidden md:block mt-8 sticky bottom-8">
-              <ProductBottomBar product={product} />
             </div>
           </div>
         </div>
